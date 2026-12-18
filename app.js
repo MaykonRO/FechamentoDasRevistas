@@ -1,98 +1,123 @@
-var revistas = [];
-var filtro = 'proximas';
-var lista = document.getElementById('lista');
-var busca = document.getElementById('busca');
+var CORES = [
+  { c: '#cdeed5', d: '#1e7a3c' },
+  { c: '#d3e4fa', d: '#2160b5' },
+  { c: '#fde3c4', d: '#c2640a' },
+  { c: '#e6d8f7', d: '#7a3fb8' }
+];
+var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
-function hoje() {
-  var d = new Date();
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+var ciclos = [];
+var ref = inicioMes(new Date());
+
+function inicioMes(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
+function hoje() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function iso(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
-
-function parseData(s) {
-  var p = s.split('-');
-  return new Date(+p[0], +p[1] - 1, +p[2]);
+function br(d, curto) {
+  var t = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+  return curto ? t : t + '/' + d.getFullYear();
 }
+function difDias(a, b) { return Math.round((a - b) / 86400000); }
 
-function fmt(d) {
-  return d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
-}
-
-function dias(d) {
-  return Math.round((d - hoje()) / 86400000);
-}
-
-function normaliza(t) {
-  return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
-
-function achata() {
-  var itens = [];
-  revistas.forEach(function (r) {
-    r.edicoes.forEach(function (e) {
-      itens.push({
-        nome: r.nome, editora: r.editora, periodicidade: r.periodicidade,
-        edicao: e.edicao, fechamento: parseData(e.fechamento),
-        material: e.material ? parseData(e.material) : null,
-        circulacao: e.circulacao
-      });
-    });
-  });
-  return itens;
-}
-
-function badge(n) {
-  if (n < 0) return '<span class="badge passou">Encerrado</span>';
-  if (n === 0) return '<span class="badge urgente">Fecha hoje</span>';
-  if (n <= 3) return '<span class="badge urgente">Faltam ' + n + ' dia' + (n > 1 ? 's' : '') + '</span>';
-  if (n <= 7) return '<span class="badge atencao">Faltam ' + n + ' dias</span>';
-  return '<span class="badge">Faltam ' + n + ' dias</span>';
-}
-
-function render() {
-  var q = normaliza(busca.value.trim());
-  var itens = achata().filter(function (i) {
-    var n = dias(i.fechamento);
-    if (filtro === 'proximas' && n < 0) return false;
-    if (filtro === 'passadas' && n >= 0) return false;
-    return !q || normaliza(i.nome + ' ' + i.editora + ' ' + i.edicao).indexOf(q) !== -1;
-  });
-  itens.sort(function (a, b) {
-    return filtro === 'passadas' ? b.fechamento - a.fechamento : a.fechamento - b.fechamento;
-  });
-  if (!itens.length) {
-    lista.innerHTML = '<div class="vazio">Nenhum resultado.</div>';
-    return;
+function cicloDe(d) {
+  for (var i = 0; i < ciclos.length; i++) {
+    if (d >= ciclos[i].ab && d <= ciclos[i].fe) return i;
   }
-  lista.innerHTML = itens.map(function (i) {
-    var extra = [];
-    if (i.material) extra.push('Material: ' + i.material.toLocaleDateString('pt-BR'));
-    if (i.circulacao) extra.push('Circulação: ' + parseData(i.circulacao).toLocaleDateString('pt-BR'));
-    return '<article class="card"><div><h2>' + i.nome + ' · ' + i.edicao + '</h2><p>' +
-      [i.editora, i.periodicidade].filter(Boolean).join(' · ') + '</p>' +
-      (extra.length ? '<p>' + extra.join(' · ') + '</p>' : '') + '</div>' +
-      '<div class="data"><strong>' + fmt(i.fechamento) + '</strong>' + badge(dias(i.fechamento)) + '</div></article>';
-  }).join('');
+  return -1;
 }
 
-document.querySelectorAll('.filtros button').forEach(function (b) {
-  b.addEventListener('click', function () {
-    document.querySelector('.filtros .ativo').classList.remove('ativo');
-    b.classList.add('ativo');
-    filtro = b.dataset.filtro;
-    render();
-  });
-});
-busca.addEventListener('input', render);
+function estilo(i) {
+  var k = CORES[i % CORES.length];
+  return '--c:' + k.c + ';--d:' + k.d;
+}
 
-fetch('data/revistas.json')
+function faltam(fe) {
+  var n = difDias(fe, hoje());
+  if (n === 0) return { t: 'Fecha hoje', u: true };
+  if (n === 1) return { t: 'Fecha amanhã', u: true };
+  return { t: 'Faltam ' + n + ' dias', u: n <= 3 };
+}
+
+function renderAtual() {
+  var i = cicloDe(hoje());
+  var el = document.getElementById('atual');
+  if (i < 0) { el.innerHTML = ''; return; }
+  var c = ciclos[i], f = faltam(c.fe);
+  el.innerHTML = '<div class="resumo" style="' + estilo(i) + '"><div><b>Ciclo ' + c.ciclo +
+    '</b><small>Abriu ' + br(c.ab) + ' · fecha ' + br(c.fe) + '</small></div>' +
+    '<span class="badge' + (f.u ? ' urgente' : '') + '">' + f.t + '</span></div>';
+}
+
+function renderCal() {
+  var ano = ref.getFullYear(), mes = ref.getMonth();
+  document.getElementById('mes').textContent = MESES[mes] + ' ' + ano;
+  var primeiro = new Date(ano, mes, 1).getDay();
+  var total = new Date(ano, mes + 1, 0).getDate();
+  var h = hoje(), html = '', i;
+  for (i = 0; i < primeiro; i++) html += '<div></div>';
+  for (var dia = 1; dia <= total; dia++) {
+    var d = new Date(ano, mes, dia), dow = d.getDay();
+    var k = cicloDe(d), cls = 'dia', st = '', rot = '';
+    if (k >= 0) {
+      cls += ' faixa';
+      st = ' style="' + estilo(k) + '"';
+      if (d.getTime() === ciclos[k].ab.getTime()) { cls += ' ini'; rot = '<span class="rot">ABRE</span>'; }
+      if (d.getTime() === ciclos[k].fe.getTime()) { cls += ' fim'; rot = '<span class="rot">FECHA</span>'; }
+      if (dow === 0) cls += ' sem-ini';
+      if (dow === 6) cls += ' sem-fim';
+    }
+    if (d.getTime() === h.getTime()) cls += ' hoje';
+    html += '<div class="' + cls + '"' + st + '><span class="num">' + dia + '</span></div>';
+  }
+  document.getElementById('grade').innerHTML = html;
+  renderLegenda(ano, mes, total);
+}
+
+function renderLegenda(ano, mes, total) {
+  var ini = new Date(ano, mes, 1), fim = new Date(ano, mes, total);
+  var html = '<h2>Ciclos deste mês</h2>', achou = false;
+  ciclos.forEach(function (c, i) {
+    if (c.fe < ini || c.ab > fim) return;
+    achou = true;
+    html += '<div class="item" style="' + estilo(i) + '"><span class="pt"></span><b>' + c.ciclo +
+      '</b><span class="d">abre ' + br(c.ab, true) + ' · fecha ' + br(c.fe, true) + '</span></div>';
+  });
+  document.getElementById('legenda').innerHTML = achou ? html : '<h2>Nenhum ciclo cadastrado neste mês</h2>';
+}
+
+function mudaMes(n) {
+  ref = new Date(ref.getFullYear(), ref.getMonth() + n, 1);
+  renderCal();
+}
+
+document.getElementById('ant').addEventListener('click', function () { mudaMes(-1); });
+document.getElementById('prox').addEventListener('click', function () { mudaMes(1); });
+document.getElementById('hoje').addEventListener('click', function () { ref = inicioMes(new Date()); renderCal(); });
+
+var x0 = null;
+var calEl = document.querySelector('.cal');
+calEl.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+calEl.addEventListener('touchend', function (e) {
+  if (x0 === null) return;
+  var dx = e.changedTouches[0].clientX - x0;
+  x0 = null;
+  if (Math.abs(dx) > 50) mudaMes(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+fetch('data/ciclos.json')
   .then(function (r) { return r.json(); })
   .then(function (d) {
-    revistas = d.revistas;
-    document.getElementById('atualizado').textContent = 'Dados atualizados em ' + parseData(d.atualizado).toLocaleDateString('pt-BR');
-    render();
+    ciclos = d.ciclos.map(function (c) {
+      return { ciclo: c.ciclo, ab: parse(c.abertura), fe: parse(c.fechamento) };
+    });
+    document.getElementById('atualizado').textContent = 'Dados atualizados em ' + br(parse(d.atualizado));
+    renderAtual();
+    renderCal();
   })
   .catch(function () {
-    lista.innerHTML = '<div class="vazio">Não foi possível carregar os dados.</div>';
+    document.getElementById('grade').innerHTML = '<p>Não foi possível carregar os dados.</p>';
   });
 
 if ('serviceWorker' in navigator) {

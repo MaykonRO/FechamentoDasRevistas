@@ -3,24 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#1e6b3a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Fechamento de Revistas</title>
+<title>Ciclos das Revistas</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Fechamento de Revistas</h1>
-  <input id="busca" type="search" placeholder="Buscar revista ou editora..." autocomplete="off">
-  <div class="filtros">
-    <button data-filtro="proximas" class="ativo">Próximas</button>
-    <button data-filtro="todas">Todas</button>
-    <button data-filtro="passadas">Encerradas</button>
-  </div>
+  <h1>Ciclos das Revistas</h1>
 </header>
-<main id="lista" aria-live="polite"></main>
+<div id="atual"></div>
+<section class="cal">
+  <div class="nav">
+    <button id="ant" aria-label="Mês anterior">‹</button>
+    <div class="titulo"><strong id="mes"></strong><button id="hoje">Hoje</button></div>
+    <button id="prox" aria-label="Próximo mês">›</button>
+  </div>
+  <div class="semana"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+  <div id="grade" class="grade"></div>
+</section>
+<section id="legenda"></section>
 <footer><span id="atualizado"></span></footer>
 <script src="app.js"></script>
 </body>

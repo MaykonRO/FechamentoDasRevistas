@@ -1,0 +1,24 @@
+{
+  "atualizado": "2026-12-18",
+  "ciclos": [
+    { "ciclo": "202701", "abertura": "2026-12-11", "fechamento": "2026-12-29" },
+    { "ciclo": "202702", "abertura": "2026-12-30", "fechamento": "2027-01-21" },
+    { "ciclo": "202703", "abertura": "2027-01-22", "fechamento": "2027-02-11" },
+    { "ciclo": "202704", "abertura": "2027-02-12", "fechamento": "2027-03-04" },
+    { "ciclo": "202705", "abertura": "2027-03-05", "fechamento": "2027-03-18" },
+    { "ciclo": "202706", "abertura": "2027-03-19", "fechamento": "2027-04-08" },
+    { "ciclo": "202707", "abertura": "2027-04-09", "fechamento": "2027-04-22" },
+    { "ciclo": "202708", "abertura": "2027-04-23", "fechamento": "2027-05-13" },
+    { "ciclo": "202709", "abertura": "2027-05-14", "fechamento": "2027-06-03" },
+    { "ciclo": "202710", "abertura": "2027-06-04", "fechamento": "2027-06-17" },
+    { "ciclo": "202711", "abertura": "2027-06-18", "fechamento": "2027-07-08" },
+    { "ciclo": "202712", "abertura": "2027-07-09", "fechamento": "2027-07-29" },
+    { "ciclo": "202713", "abertura": "2027-07-30", "fechamento": "2027-08-19" },
+    { "ciclo": "202714", "abertura": "2027-08-20", "fechamento": "2027-09-09" },
+    { "ciclo": "202715", "abertura": "2027-09-10", "fechamento": "2027-09-30" },
+    { "ciclo": "202716", "abertura": "2027-10-01", "fechamento": "2027-10-14" },
+    { "ciclo": "202717", "abertura": "2027-10-15", "fechamento": "2027-11-04" },
+    { "ciclo": "202718", "abertura": "2027-11-05", "fechamento": "2027-11-18" },
+    { "ciclo": "202719", "abertura": "2027-11-19", "fechamento": "2027-12-09" }
+  ]
+}
