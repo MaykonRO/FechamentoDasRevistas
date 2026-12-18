@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f5f8;color:#1b2430;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;background:#1f3a5f;color:#fff;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));z-index:2}
+h1{font-size:1.1rem;margin:0 0 10px}
+#busca{width:100%;padding:11px 12px;border:0;border-radius:10px;font-size:1rem}
+.filtros{display:flex;gap:8px;margin-top:10px}
+.filtros button{flex:1;padding:8px;border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;font-size:.85rem}
+.filtros button.ativo{background:#fff;color:#1f3a5f;font-weight:600}
+main{padding:12px;display:grid;gap:10px;max-width:720px;margin:0 auto}
+.card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 3px #0001;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.card h2{margin:0;font-size:1rem}
+.card p{margin:3px 0 0;font-size:.8rem;color:#5b6675}
+.data{text-align:right;white-space:nowrap}
+.data strong{display:block;font-size:1.05rem}
+.badge{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600;background:#e3ecf7;color:#1f3a5f}
+.badge.urgente{background:#fde2e1;color:#b3261e}
+.badge.atencao{background:#fff1d6;color:#8a5a00}
+.badge.passou{background:#e8e8e8;color:#666}
+.vazio{text-align:center;color:#5b6675;padding:30px}
+footer{text-align:center;font-size:.72rem;color:#7a8594;padding:14px}

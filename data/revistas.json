@@ -1,0 +1,25 @@
+{
+  "atualizado": "2026-12-18",
+  "_aviso": "DADOS DE EXEMPLO - substitua pelas datas reais. Formato das datas: AAAA-MM-DD",
+  "revistas": [
+    {
+      "nome": "Revista Exemplo A",
+      "editora": "Editora Exemplo",
+      "periodicidade": "Mensal",
+      "edicoes": [
+        { "edicao": "Jan/2027", "fechamento": "2026-12-22", "material": "2026-12-28", "circulacao": "2027-01-10" },
+        { "edicao": "Fev/2027", "fechamento": "2027-01-20", "material": "2027-01-26", "circulacao": "2027-02-10" },
+        { "edicao": "Dez/2026", "fechamento": "2026-11-20", "material": "2026-11-26", "circulacao": "2026-12-10" }
+      ]
+    },
+    {
+      "nome": "Revista Exemplo B",
+      "editora": "Editora Modelo",
+      "periodicidade": "Bimestral",
+      "edicoes": [
+        { "edicao": "Jan-Fev/2027", "fechamento": "2026-12-30", "circulacao": "2027-01-15" },
+        { "edicao": "Mar-Abr/2027", "fechamento": "2027-02-27", "circulacao": "2027-03-15" }
+      ]
+    }
+  ]
+}
