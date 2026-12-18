@@ -120,6 +120,38 @@ fetch('data/ciclos.json')
     document.getElementById('grade').innerHTML = '<p>Não foi possível carregar os dados.</p>';
   });
 
+var promptInstalar = null;
+var btnInstalar = document.getElementById('instalar');
+var dica = document.getElementById('dica');
+var jaInstalado = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+var ehIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  promptInstalar = e;
+  if (!jaInstalado) btnInstalar.hidden = false;
+});
+
+window.addEventListener('appinstalled', function () {
+  btnInstalar.hidden = true;
+  dica.hidden = true;
+});
+
+if (ehIos && !jaInstalado) btnInstalar.hidden = false;
+
+btnInstalar.addEventListener('click', function () {
+  if (promptInstalar) {
+    promptInstalar.prompt();
+    promptInstalar.userChoice.then(function () {
+      promptInstalar = null;
+      btnInstalar.hidden = true;
+    });
+  } else {
+    dica.textContent = 'No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".';
+    dica.hidden = false;
+  }
+});
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }

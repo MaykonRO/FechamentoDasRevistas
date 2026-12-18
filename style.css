@@ -1,6 +1,6 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,sans-serif;background:#f1f5f2;color:#1b2430;padding-bottom:env(safe-area-inset-bottom)}
-header{background:#1e6b3a;color:#fff;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+header{display:flex;align-items:center;justify-content:space-between;background:#1e6b3a;color:#fff;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
 h1{font-size:1.1rem;margin:0}
 #atual{max-width:480px;margin:12px auto 0;padding:0 12px}
 .resumo{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px #0001;display:flex;justify-content:space-between;align-items:center;gap:10px;border-left:6px solid var(--d)}
@@ -35,3 +35,6 @@ h1{font-size:1.1rem;margin:0}
 .item b{font-size:.95rem}
 .item span.d{margin-left:auto;font-size:.82rem;color:#5b6675;white-space:nowrap}
 footer{text-align:center;font-size:.72rem;color:#7a8594;padding:14px}
+#instalar{width:40px;height:40px;border:0;border-radius:50%;background:#ffffff26;color:#fff;display:flex;align-items:center;justify-content:center}
+#instalar[hidden],#dica[hidden]{display:none}
+#dica{max-width:480px;margin:10px auto 0;padding:10px 14px;background:#fff8dc;border-radius:10px;font-size:.85rem;color:#5c4a00;box-shadow:0 1px 3px #0001}
