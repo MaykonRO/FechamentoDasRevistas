@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e6b3a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Carrinho WhatsApp</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Carrinho WhatsApp</h1></header>
+<main>
+  <section class="box">
+    <h2>Adicionar item</h2>
+    <input id="nome" type="text" placeholder="Produto" autocomplete="off">
+    <div class="linha">
+      <input id="ref" type="text" placeholder="Referência (opcional)" autocomplete="off">
+      <input id="qtd" type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade">
+      <input id="preco" type="text" inputmode="decimal" placeholder="Preço" aria-label="Preço">
+    </div>
+    <button id="add" class="primario">Adicionar ao carrinho</button>
+  </section>
+
+  <section class="box">
+    <h2>Carrinho</h2>
+    <div id="itens"></div>
+    <div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+  </section>
+
+  <section class="box">
+    <h2>Cliente</h2>
+    <input id="cliente" type="text" placeholder="Nome do cliente (opcional)" autocomplete="off">
+    <input id="tel" type="tel" inputmode="tel" placeholder="WhatsApp com DDD, ex: 13999999999" autocomplete="off">
+    <textarea id="obs" rows="2" placeholder="Observação (opcional)"></textarea>
+    <button id="enviar" class="whats">Enviar no WhatsApp</button>
+    <button id="limpar" class="sec">Limpar carrinho</button>
+    <p id="aviso" class="aviso" hidden></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
