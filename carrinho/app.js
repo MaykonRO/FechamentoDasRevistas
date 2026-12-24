@@ -34,10 +34,11 @@ function renderItens() {
   } else {
     box.innerHTML = estado.itens.map(function (i, k) {
       return '<div class="item" data-k="' + k + '"><div><b>' + esc(i.nome) + '</b>' +
-        (i.ref ? '<br><small>Ref. ' + esc(i.ref) + '</small>' : '') + '</div><span></span>' +
+        ((i.ref || i.pagina) ? '<br><small>' + [i.ref ? 'Ref. ' + esc(i.ref) : '', i.pagina ? 'Pág. ' + esc(i.pagina) : ''].filter(Boolean).join(' · ') + '</small>' : '') + '</div>' +
+        '<button class="lixo" data-a="rm" aria-label="Excluir produto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg></button>' +
         '<div class="ctrl"><button data-a="menos">−</button><span class="q">' + i.qtd + '</span><button data-a="mais">+</button>' +
         '<input data-a="preco" type="text" inputmode="decimal" value="' + String(i.preco).replace('.', ',') + '" aria-label="Preço unitário">' +
-        '<span class="sub">' + brl(i.qtd * i.preco) + '</span><button class="rm" data-a="rm">Remover</button></div></div>';
+        '<span class="sub">' + brl(i.qtd * i.preco) + '</span></div></div>';
     }).join('');
   }
   el('total').textContent = brl(total());
@@ -49,10 +50,11 @@ el('add').addEventListener('click', function () {
   estado.itens.push({
     nome: nome,
     ref: el('ref').value.trim(),
+    pagina: el('pagina').value.trim(),
     qtd: Math.max(1, parseInt(el('qtd').value, 10) || 1),
     preco: num(el('preco').value)
   });
-  el('nome').value = ''; el('ref').value = ''; el('qtd').value = '1'; el('preco').value = '';
+  el('nome').value = ''; el('ref').value = ''; el('pagina').value = ''; el('qtd').value = '1'; el('preco').value = '';
   salva(); renderItens(); el('nome').focus();
 });
 
@@ -82,8 +84,9 @@ el('itens').addEventListener('input', function (e) {
   el(id).addEventListener('input', function () { estado[id] = el(id).value; salva(); });
 });
 
-function aviso(t) {
+function aviso(t, ok) {
   el('aviso').textContent = t;
+  el('aviso').className = 'aviso' + (ok ? ' ok' : '');
   el('aviso').hidden = !t;
 }
 
@@ -97,7 +100,7 @@ function mensagem() {
   var nome = estado.cliente.trim();
   var linhas = ['Olá' + (nome ? ', ' + nome : '') + '! Segue o resumo do seu pedido:', ''];
   estado.itens.forEach(function (i) {
-    linhas.push(i.qtd + 'x ' + (i.ref ? '[' + i.ref + '] ' : '') + i.nome + ' - ' + brl(i.qtd * i.preco) +
+    linhas.push(i.qtd + 'x ' + (i.ref ? '[' + i.ref + '] ' : '') + i.nome + (i.pagina ? ' (pág. ' + i.pagina + ')' : '') + ' - ' + brl(i.qtd * i.preco) +
       (i.qtd > 1 ? ' (' + brl(i.preco) + ' cada)' : ''));
   });
   linhas.push('', 'Total: ' + brl(total()));
@@ -112,6 +115,29 @@ el('enviar').addEventListener('click', function () {
   var t = telefone();
   if (t.length < 12) { aviso('Informe o WhatsApp do cliente com DDD.'); return; }
   window.location.href = 'https://wa.me/' + t + '?text=' + encodeURIComponent(mensagem());
+});
+
+function copiaTexto(t) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(t);
+  }
+  return new Promise(function (ok, erro) {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    document.body.appendChild(ta);
+    ta.select();
+    var deu = document.execCommand('copy');
+    document.body.removeChild(ta);
+    deu ? ok() : erro();
+  });
+}
+
+el('copiar').addEventListener('click', function () {
+  aviso('');
+  if (!estado.itens.length) { aviso('Adicione ao menos um item.'); return; }
+  copiaTexto(mensagem())
+    .then(function () { aviso('Carrinho copiado!', true); })
+    .catch(function () { aviso('Não foi possível copiar.'); });
 });
 
 el('limpar').addEventListener('click', function () {

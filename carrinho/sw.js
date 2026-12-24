@@ -1,4 +1,4 @@
-var CACHE = 'carrinho-v2';
+var CACHE = 'carrinho-v3';
 var ARQUIVOS = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', '../icons/icon.svg', '../icons/icon-192.png', '../icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {

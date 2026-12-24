@@ -18,6 +18,9 @@
     <input id="nome" type="text" placeholder="Produto" autocomplete="off">
     <div class="linha">
       <input id="ref" type="text" placeholder="Referência (opcional)" autocomplete="off">
+      <input id="pagina" type="text" inputmode="numeric" placeholder="Página" aria-label="Número da página" autocomplete="off">
+    </div>
+    <div class="linha">
       <input id="qtd" type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade">
       <input id="preco" type="text" inputmode="decimal" placeholder="Preço" aria-label="Preço">
     </div>
@@ -36,6 +39,7 @@
     <input id="tel" type="tel" inputmode="tel" placeholder="WhatsApp com DDD, ex: 13999999999" autocomplete="off">
     <textarea id="obs" rows="2" placeholder="Observação (opcional)"></textarea>
     <button id="enviar" class="whats">Enviar no WhatsApp</button>
+    <button id="copiar" class="primario">Copiar carrinho</button>
     <button id="limpar" class="sec">Limpar carrinho</button>
     <p id="aviso" class="aviso" hidden></p>
   </section>
